@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Happy New Year!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Pacifico&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --hny-safe-top: env(safe-area-inset-top, 0px);
+        --hny-safe-right: env(safe-area-inset-right, 0px);
+        --hny-safe-bottom: env(safe-area-inset-bottom, 0px);
+        --hny-safe-left: env(safe-area-inset-left, 0px);
+        --hny-vw: 100vw;
+        --hny-vh: 100vh;
+      }
+
+      html,
+      body {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        min-height: 100%;
+        min-height: 100dvh;
+        overflow: hidden;
+        background: #060e28;
+        color: #fff8e8;
+        font-family: "Fredoka", "Trebuchet MS", sans-serif;
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+      }
+
+      .hny-overlay {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        width: var(--hny-vw);
+        height: var(--hny-vh);
+        z-index: 12000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: max(12px, var(--hny-safe-top)) max(12px, var(--hny-safe-right))
+          max(12px, var(--hny-safe-bottom)) max(12px, var(--hny-safe-left));
+        box-sizing: border-box;
+        background:
+          radial-gradient(
+            circle at 50% 38%,
+            rgba(255, 214, 102, 0.16),
+            transparent 42%
+          ),
+          radial-gradient(
+            circle at 18% 78%,
+            rgba(76, 201, 240, 0.12),
+            transparent 36%
+          ),
+          rgba(6, 14, 40, 0.94);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        opacity: 0;
+        transition:
+          opacity 1s ease,
+          backdrop-filter 1s ease,
+          -webkit-backdrop-filter 1s ease;
+        overflow: hidden;
+        -webkit-tap-highlight-color: transparent;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+
+      .hny-overlay.is-visible {
+        opacity: 1;
+      }
+
+      .hny-stars {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+
+      .hny-star {
+        position: absolute;
+        border-radius: 50%;
+        background: #fff7d6;
+        box-shadow:
+          0 0 8px #ffe08a,
+          0 0 16px rgba(255, 214, 102, 0.8);
+        animation: hnyTwinkle 1.8s ease-in-out infinite;
+      }
+
+      .hny-fireworks {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 2;
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+
+      .hny-copy {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        z-index: 3;
+        width: min(92vw, 760px);
+        max-width: calc(
+          100% - 24px - var(--hny-safe-left) - var(--hny-safe-right)
+        );
+        max-height: calc(
+          100% - 24px - var(--hny-safe-top) - var(--hny-safe-bottom)
+        );
+        transform: translate(-50%, -50%);
+        text-align: center;
+        pointer-events: none;
+        padding: 0 clamp(8px, 2.4vw, 16px);
+        box-sizing: border-box;
+      }
+
+      .hny-title {
+        margin: 0;
+        color: #fff8e8;
+        font-family: "Pacifico", "Segoe Script", cursive;
+        font-size: clamp(1.35rem, 4.6vw + 0.7rem, 4.2rem);
+        font-weight: 400;
+        line-height: 1.22;
+        overflow-wrap: break-word;
+        word-break: normal;
+        hyphens: none;
+        text-wrap: balance;
+        text-shadow:
+          0 0 12px rgba(255, 214, 102, 0.85),
+          0 0 28px rgba(76, 201, 240, 0.45);
+        animation: hnyTitleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      .hny-year {
+        margin: clamp(4px, 1.2vh, 10px) 0 0;
+        color: #ffe08a;
+        font-family: "Fredoka", "Trebuchet MS", sans-serif;
+        font-size: clamp(2.4rem, min(18vw, 16vh), 7.5rem);
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        line-height: 1;
+        white-space: nowrap;
+        text-shadow:
+          0 0 18px rgba(255, 214, 102, 0.95),
+          0 0 42px rgba(255, 140, 66, 0.45);
+        animation: hnyTitleIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+      }
+
+      @keyframes hnyTitleIn {
+        from {
+          opacity: 0;
+          transform: translateY(16px) scale(0.96);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      @keyframes hnyTwinkle {
+        0%,
+        100% {
+          opacity: 0.25;
+          transform: scale(0.7);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1.25);
+        }
+      }
+
+      @media (max-width: 420px) {
+        .hny-title {
+          font-size: clamp(1.28rem, 7.4vw, 2.15rem);
+        }
+
+        .hny-year {
+          font-size: clamp(2.5rem, 16.5vw, 3.8rem);
+          letter-spacing: 0.04em;
+        }
+      }
+
+      @media (max-width: 340px) {
+        .hny-title {
+          font-size: clamp(1.18rem, 7vw, 1.7rem);
+        }
+
+        .hny-year {
+          font-size: clamp(2.3rem, 16vw, 3.2rem);
+        }
+      }
+
+      @media (max-height: 520px) and (orientation: landscape) {
+        .hny-copy {
+          width: min(88vw, 760px);
+        }
+
+        .hny-title {
+          font-size: clamp(1.2rem, 4.8vw, 2.4rem);
+        }
+
+        .hny-year {
+          margin-top: 4px;
+          font-size: clamp(2rem, 12vh, 4rem);
+        }
+      }
+
+      @media (max-height: 360px) and (orientation: landscape) {
+        .hny-title {
+          font-size: clamp(1.1rem, 4.4vw, 1.9rem);
+        }
+
+        .hny-year {
+          font-size: clamp(1.8rem, 14vh, 3.2rem);
+        }
+      }
+
+      @media (min-width: 900px) {
+        .hny-copy {
+          width: min(90vw, 1100px);
+        }
+
+        .hny-title {
+          font-size: clamp(2.4rem, 4.2vw, 3.8rem);
+        }
+      }
+
+      @media (min-width: 1400px) {
+        .hny-copy {
+          width: min(92vw, 1280px);
+        }
+
+        .hny-title {
+          font-size: clamp(3rem, 3.8vw, 4.4rem);
+        }
+
+        .hny-year {
+          font-size: clamp(6rem, 12vh, 8.2rem);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      class="hny-overlay"
+      id="overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="hnyTitle"
+    >
+      <div class="hny-stars" aria-hidden id="stars"></div>
+      <canvas class="hny-fireworks" id="fireworks" aria-hidden></canvas>
+      <div class="hny-copy" id="copy">
+        <h1 class="hny-title" id="hnyTitle"></h1>
+        <p class="hny-year" id="hnyYear"></p>
+      </div>
+    </div>
+
+    <script>
+      const name = "JoJo";
+
+      const STAR_COUNT = 42;
+      const FIREWORKS_START_MS = 1000;
+      const FIREWORK_RED_COLORS = ["#ff1f1f", "#ff3b3b", "#ff5555"];
+      const FIREWORK_GREEN_COLORS = ["#16c784", "#22c55e", "#39ff14"];
+      const FIREWORK_BLUE_COLORS = ["#1d4ed8", "#2563eb", "#3b82f6"];
+      const FIREWORK_OTHER_COLORS = [
+        "#ffb703",
+        "#ffe66d",
+        "#c77dff",
+        "#ff4ecd",
+        "#ffffff",
+        "#ff8fab",
+        "#00f5d4",
+      ];
+      const DEFAULT_MAX_FIREWORKS = 24;
+      const CLICK_FIREWORK_BOOST = 3;
+      const MAX_FIREWORKS_CAP = 50;
+      const FIREWORK_FULL_SPEED = 13;
+      const FIREWORK_LAUNCH_INTERVAL = 280;
+
+      const overlay = document.getElementById("overlay");
+      const stars = document.getElementById("stars");
+      const canvas = document.getElementById("fireworks");
+      const copyEl = document.getElementById("copy");
+      const titleEl = document.getElementById("hnyTitle");
+      const yearEl = document.getElementById("hnyYear");
+
+      function firstNameFromAccount(value) {
+        const raw = String(value || "").trim();
+        if (!raw) return "";
+        return raw.split(/\s+/)[0] || "";
+      }
+
+      function getEgyptDateParts(now) {
+        const date = now instanceof Date ? now : new Date(now);
+        if (Number.isNaN(date.getTime())) return null;
+        const formatter = new Intl.DateTimeFormat("en-CA", {
+          timeZone: "Africa/Cairo",
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+        });
+        const parts = formatter.formatToParts(date);
+        const bag = {};
+        for (const part of parts) {
+          if (part.type !== "literal") bag[part.type] = part.value;
+        }
+        return bag;
+      }
+
+      function getCelebrationYear() {
+        const parts = getEgyptDateParts(new Date());
+        if (!parts) return String(new Date().getFullYear() + 1);
+        const month = Number(parts.month);
+        const year = Number(parts.year);
+        if (month === 12) return String(year + 1);
+        return String(year);
+      }
+
+      function pickFrom(palette) {
+        return palette[Math.floor(Math.random() * palette.length)];
+      }
+
+      function pickFireworkColor() {
+        const roll = Math.random();
+        if (roll < 0.45) return pickFrom(FIREWORK_RED_COLORS);
+        if (roll < 0.65) return pickFrom(FIREWORK_GREEN_COLORS);
+        if (roll < 0.85) return pickFrom(FIREWORK_BLUE_COLORS);
+        return pickFrom(FIREWORK_OTHER_COLORS);
+      }
+
+      function hexToRgba(hex, alpha) {
+        const value = String(hex || "").replace("#", "");
+        const full =
+          value.length === 3
+            ? value
+                .split("")
+                .map((c) => c + c)
+                .join("")
+            : value;
+        const num = parseInt(full, 16);
+        if (!Number.isFinite(num)) return `rgba(255,255,255,${alpha})`;
+        const r = (num >> 16) & 255;
+        const g = (num >> 8) & 255;
+        const b = num & 255;
+        return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+      }
+
+      function getViewportSize() {
+        const view = window.visualViewport;
+        const width = Math.max(
+          1,
+          Math.round(
+            (view && view.width) ||
+              window.innerWidth ||
+              document.documentElement.clientWidth,
+          ),
+        );
+        const height = Math.max(
+          1,
+          Math.round(
+            (view && view.height) ||
+              window.innerHeight ||
+              document.documentElement.clientHeight,
+          ),
+        );
+        return { width, height };
+      }
+
+      function applyViewportVars() {
+        const size = getViewportSize();
+        document.documentElement.style.setProperty(
+          "--hny-vw",
+          `${size.width}px`,
+        );
+        document.documentElement.style.setProperty(
+          "--hny-vh",
+          `${size.height}px`,
+        );
+      }
+
+      function fitText() {
+        titleEl.style.fontSize = "";
+        yearEl.style.fontSize = "";
+        const size = getViewportSize();
+        const maxWidth = Math.max(80, copyEl.clientWidth - 8);
+        const maxHeight = Math.max(80, size.height * 0.72);
+        let guard = 0;
+
+        const lineHeight =
+          parseFloat(window.getComputedStyle(titleEl).lineHeight) || 24;
+        while (
+          guard < 24 &&
+          (titleEl.scrollWidth > maxWidth ||
+            yearEl.scrollWidth > maxWidth ||
+            copyEl.scrollHeight > maxHeight ||
+            (size.width >= 900 &&
+              titleEl.getBoundingClientRect().height > lineHeight * 1.45))
+        ) {
+          const titleSize = parseFloat(
+            window.getComputedStyle(titleEl).fontSize,
+          );
+          const yearSize = parseFloat(window.getComputedStyle(yearEl).fontSize);
+          titleEl.style.fontSize = `${Math.max(16, titleSize - 1)}px`;
+          yearEl.style.fontSize = `${Math.max(28, yearSize - 2)}px`;
+          guard += 1;
+        }
+      }
+
+      function renderStars() {
+        stars.innerHTML = "";
+        for (let index = 0; index < STAR_COUNT; index += 1) {
+          const star = document.createElement("span");
+          star.className = "hny-star";
+          star.style.left = `${(index * 37) % 100}%`;
+          star.style.top = `${(index * 53) % 100}%`;
+          star.style.animationDelay = `${(index % 9) * 0.18}s`;
+          const size = index % 5 === 0 ? 4 : 2;
+          star.style.width = `${size}px`;
+          star.style.height = `${size}px`;
+          stars.appendChild(star);
+        }
+      }
+
+      let fireworksStarted = false;
+      let fireworksResize = null;
+
+      function startFireworks() {
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+
+        let canvasWidth = getViewportSize().width;
+        let canvasHeight = getViewportSize().height;
+        const particles = [];
+        const risingFireworks = [];
+        let maxFireworks = DEFAULT_MAX_FIREWORKS;
+        let frameId = 0;
+        let launchTimer = 0;
+        let running = true;
+
+        function screenScale() {
+          return Math.max(0.62, Math.min(canvasWidth, canvasHeight) / 700);
+        }
+
+        function fireworkSpeed() {
+          return Math.max(8, FIREWORK_FULL_SPEED * screenScale());
+        }
+
+        function initCanvas() {
+          const ratio = Math.min(window.devicePixelRatio || 1, 2.5);
+          const size = getViewportSize();
+          canvasWidth = size.width;
+          canvasHeight = size.height;
+          canvas.width = Math.round(canvasWidth * ratio);
+          canvas.height = Math.round(canvasHeight * ratio);
+          canvas.style.width = `${canvasWidth}px`;
+          canvas.style.height = `${canvasHeight}px`;
+          ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+        }
+
+        function launchFirework() {
+          if (risingFireworks.length >= maxFireworks) return;
+          const startX = canvasWidth / 2;
+          const startY = canvasHeight;
+          const targetX = canvasWidth * (0.08 + Math.random() * 0.84);
+          const targetY = canvasHeight * (0.08 + Math.random() * 0.58);
+          const speed = fireworkSpeed();
+          risingFireworks.push({
+            x: startX,
+            y: startY,
+            targetX,
+            targetY,
+            speed,
+            maxSpeed: speed,
+            color: pickFireworkColor(),
+            size: 0,
+            trail: [],
+          });
+        }
+
+        function createExplosion(x, y, color) {
+          const scale = screenScale();
+          const particleCount = Math.max(
+            28,
+            Math.min(80, Math.round(canvasWidth / 8)),
+          );
+          for (let i = 0; i < particleCount; i += 1) {
+            const angle = Math.random() * Math.PI * 2;
+            const speed = (Math.random() * 6 + 2) * Math.max(0.7, scale);
+            const radius = Math.max(
+              0.7,
+              Math.random() * 2 * Math.max(0.55, canvasWidth / 1000),
+            );
+            const particleColor =
+              Math.random() > 0.45 ? color : pickFireworkColor();
+            particles.push({
+              x,
+              y,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed,
+              radius,
+              color: particleColor,
+              alpha: 1,
+              decay: Math.random() * 0.025 + 0.018,
+            });
+          }
+        }
+
+        function animate() {
+          if (!running) return;
+          ctx.clearRect(0, 0, canvasWidth, canvasHeight);
+
+          for (let i = 0; i < risingFireworks.length; i += 1) {
+            const fw = risingFireworks[i];
+            fw.speed = Math.min(fw.speed + 0.1, fw.maxSpeed);
+            fw.life = (fw.life || 0) + 1;
+            const dx = fw.targetX - fw.x;
+            const dy = fw.targetY - fw.y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist <= fw.speed || dist < 8 || fw.life > 180) {
+              createExplosion(fw.targetX, fw.targetY, fw.color);
+              risingFireworks.splice(i, 1);
+              i -= 1;
+            } else {
+              fw.x += (dx / dist) * fw.speed;
+              fw.y += (dy / dist) * fw.speed;
+              fw.trail.push({ x: fw.x, y: fw.y });
+              if (fw.trail.length > 15) fw.trail.shift();
+              ctx.lineWidth = Math.max(1.4, 2 * screenScale());
+              ctx.lineCap = "round";
+              for (let j = 1; j < fw.trail.length; j += 1) {
+                const fade = j / fw.trail.length;
+                ctx.strokeStyle = hexToRgba(fw.color, 0.18 + fade * 0.82);
+                ctx.beginPath();
+                ctx.moveTo(fw.trail[j - 1].x, fw.trail[j - 1].y);
+                ctx.lineTo(fw.trail[j].x, fw.trail[j].y);
+                ctx.stroke();
+              }
+              ctx.beginPath();
+              ctx.arc(fw.x, fw.y, fw.size, 0, Math.PI * 2);
+              ctx.fillStyle = fw.color;
+              ctx.fill();
+            }
+          }
+
+          for (let i = 0; i < particles.length; i += 1) {
+            const p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.05 * Math.max(0.75, screenScale());
+            p.vx *= 0.985;
+            p.alpha -= p.decay;
+            if (
+              p.alpha <= 0 ||
+              p.x < -8 ||
+              p.x > canvasWidth + 8 ||
+              p.y < -8 ||
+              p.y > canvasHeight + 8
+            ) {
+              particles.splice(i, 1);
+              i -= 1;
+            } else {
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+              ctx.fillStyle = hexToRgba(p.color, Math.max(0, p.alpha));
+              ctx.fill();
+            }
+          }
+
+          frameId = window.requestAnimationFrame(animate);
+        }
+
+        function handleLaunch() {
+          maxFireworks = Math.min(
+            MAX_FIREWORKS_CAP,
+            maxFireworks + CLICK_FIREWORK_BOOST,
+          );
+          for (let i = 0; i < CLICK_FIREWORK_BOOST; i += 1) {
+            launchFirework();
+          }
+        }
+
+        function scheduleLaunch() {
+          if (!running) return;
+          launchFirework();
+          launchFirework();
+          launchFirework();
+          launchTimer = window.setTimeout(
+            scheduleLaunch,
+            FIREWORK_LAUNCH_INTERVAL,
+          );
+        }
+
+        initCanvas();
+        animate();
+        scheduleLaunch();
+        canvas.addEventListener("pointerdown", handleLaunch);
+        fireworksResize = initCanvas;
+      }
+
+      function handleViewportChange() {
+        applyViewportVars();
+        fitText();
+        if (typeof fireworksResize === "function") fireworksResize();
+      }
+
+      function startCelebration() {
+        const firstName = firstNameFromAccount(name);
+        const year = getCelebrationYear();
+        const greeting = firstName
+          ? `Happy New Year, ${firstName}!`
+          : "Happy New Year!";
+
+        titleEl.textContent = greeting;
+        yearEl.textContent = year;
+        overlay.setAttribute("aria-label", greeting);
+        document.body.style.overflow = "hidden";
+        applyViewportVars();
+        fitText();
+
+        window.requestAnimationFrame(() => {
+          window.requestAnimationFrame(() => {
+            overlay.classList.add("is-visible");
+            fitText();
+          });
+        });
+
+        window.setTimeout(() => {
+          if (!fireworksStarted) {
+            fireworksStarted = true;
+            startFireworks();
+          }
+        }, FIREWORKS_START_MS);
+      }
+
+      renderStars();
+      startCelebration();
+
+      window.addEventListener("resize", handleViewportChange);
+      window.addEventListener("orientationchange", handleViewportChange);
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener("resize", handleViewportChange);
+        window.visualViewport.addEventListener("scroll", handleViewportChange);
+      }
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(fitText).catch(function () {});
+      }
+    </script>
+  </body>
+</html>
